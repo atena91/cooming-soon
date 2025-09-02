@@ -1,0 +1,85 @@
+@font-face {
+    font-family: "Vazir";
+    src: url(font/vazir-font-v16.1.0/Vazir.eot);
+    src: url(font/vazir-font-v16.1.0/Vazir.woff2) format("woff2"),
+        url(font/vazir-font-v16.1.0/Vazir.woff) format("woff"),
+        url(font/vazir-font-v16.1.0/Vazir.ttf) format("truetype");
+}
+body {
+  font-family: Vazir, sans-serif;
+  background-image: url(img/poster_3376a9ec-14d5-4493-98a5-c76c5205029f.jpeg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.dark .bg-dark-back {
+  background-image: url(img/3-4.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.line { line-height: 0; color: #fff; }
+.dark .switch { color: rgb(18, 18, 18); }
+.darkmode { width: 40px !important; height: 1.2rem; }
+
+.head { padding-top: 90px; color: #fff; }
+.color { color: rgb(7, 14, 82) !important; }
+.btnColor { color: #fff !important; }
+
+.ityped-cursor { font-size: 2.2rem; opacity: 1; animation: blink 0.3s infinite alternate; }
+@keyframes blink { 100% { opacity: 0; } }
+
+.count div {
+  text-align: center;
+  border: 2px solid black;
+  border-radius: 8px;
+  margin: 10px 10px;
+  width: 100px;
+  padding: 15px 0;
+}
+.count div h3 { color: #fff; }
+
+header .links a {
+  font-size: 26px;
+  color: #fff;
+  margin: 0 3px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 50px;
+  border: 1px solid rgba(154, 152, 152, 0.5);
+  transition: all .5s;
+}
+header .links a:hover { background-color: #33254d; color: white; }
+
+.hr { height: 30px; }
+
+.card {
+  border-top: 8px solid #1d5ec1;
+  border-bottom: 8px solid #1d5ec1;
+  padding: 30px;
+  border-radius: 0.25rem;
+  background: rgba(255, 225, 255, 0.06);
+  color: white;
+  width: 100%;
+  box-shadow: 0 0 24px rgb(0 0 0 / 12%);
+}
+.card i {
+  font-size: 20px;
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 225, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50px;
+}
+.card i:hover { background: #1d5ec1; border-color: #1d5ec1; color: #fff; }
+
+#map-id { height: 325px; width: 100%; border-radius: 12px; margin-top: 1rem; }
+   

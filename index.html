@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html x-data="darkMode()" lang="fa" dir="rtl" :class="{'dark': darkMode}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- CSS دلخواه -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-dark-back">
+
+    <!-- دارک مود سوییچ -->
+    <div class="d-flex justify-content-end p-4 align-items-center">
+        <i class="bi bi-brightness-high-fill fs-4 line switch"></i>
+        <div class="form-check form-switch">
+            <input x-model="darkMode" class="form-check-input darkmode" type="checkbox" role="switch"
+                id="switchCheckChecked">
+        </div>
+        <i class="bi bi-moon-stars-fill fs-5 ms-2 line switch"></i>
+    </div>
+
+    <header class="head text-gray">
+        <div class="container">
+            <div class="row text-center">
+                <h2 class="fw-bold">
+                    <span class="color">لورم ایپسوم</span>
+                    <span id="text"></span>
+                </h2>
+                <p class="lh-lg">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک
+                    است</p>
+            </div>
+
+            <!-- شمارش معکوس -->
+            <div class="row justify-content-center count my-5" x-data="count()">
+                <div>
+                    <h3 class="fw-bold" x-text="days">00</h3>
+                    <h5>روز</h5>
+                </div>
+                <div>
+                    <h3 class="fw-bold" x-text="hours">00</h3>
+                    <h5>ساعت</h5>
+                </div>
+                <div>
+                    <h3 class="fw-bold" x-text="minutes">00</h3>
+                    <h5>دقیقه</h5>
+                </div>
+                <div>
+                    <h3 class="fw-bold" x-text="seconds">00</h3>
+                    <h5>ثانیه</h5>
+                </div>
+            </div>
+
+            <!-- فرم عضویت و شبکه اجتماعی -->
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <h6 class="mb-4">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم</h6>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control">
+                        <button class="btn btn-primary btnColor" type="button">عضویت</button>
+                    </div>
+                </div>
+                <div class="col-12 text-center links">
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش ارتباط با ما و نقشه -->
+    <section class="mt-5">
+        <div class="container my-5">
+            <div class="row text-center">
+                <h2 class="fw-bold">ارتباط با ما</h2>
+                <hr class="hr">
+            </div>
+        </div>
+
+        <div class="row text-white">
+            <div class="col-lg-5">
+                <div class="card p-3">
+                    <div class="d-flex align-items-center">
+                        <i class="b bi-geo-alt ms-3"></i>
+                        <div>
+                            <h5 class="fw-bold">آدرس :</h5>
+                            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="b bi-envelope ms-3"></i>
+                        <div>
+                            <h5 class="fw-bold">ایمیل :</h5>
+                            <p>atena.taheri1391@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="b bi-phone ms-3"></i>
+                        <div>
+                            <h5 class="fw-bold">شماره تماس :</h5>
+                            <p>09044572647</p>
+                        </div>
+                    </div>
+
+                    <!-- نقشه -->
+                    <div id="map-id"></div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <form action="" class="card h-100">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <lable class="form-lable fw-bold">نام :</lable>
+                            <input type="text" class="form-control">
+
+                        </div>
+                        <div class="col-md-6 mt-3 mt-md-0">
+                            <lable class="form-lable fw-bold">ایمیل :</lable>
+                            <input type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <lable class="form-lable fw-bold">موضوع :</lable>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="mt-3">
+                        <lable class="form-lable fw-bold">متن پیام :</lable>
+                           <textarea name="" id="" class="form-control"></textarea>
+                    </div>
+                    <div class="text-center"><button class="btn btn-primary mt-5">ارسال پیام</button></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+
+    <!-- iTyped -->
+    <script src="https://unpkg.com/ityped@1.0.3"></script>
+    <script>
+        const textElement = document.querySelector('#text');
+        ityped.init(textElement, { strings: ['متن ساختگی ', 'تولید ساختگی نامفهوم'] });
+    </script>
+
+    <!-- AlpineJS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        document.addEventListener('alpine:init', () => {
+            // دارک مود
+            Alpine.data('darkMode', () => ({
+                darkMode: false,
+            }))
+
+            // شمارش معکوس
+            Alpine.data('count', () => ({
+                days: "00",
+                hours: "00",
+                minutes: "00",
+                seconds: "00",
+
+                init() {
+                    const targetDate = new Date();
+                    targetDate.setDate(targetDate.getDate() + 5);
+
+                    setInterval(() => {
+                        const now = new Date().getTime();
+                        const distance = targetDate - now;
+
+                        if (distance <= 0) {
+                            this.days = this.hours = this.minutes = this.seconds = "00";
+                            return;
+                        }
+
+                        this.days = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                        this.hours = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                        this.minutes = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                        this.seconds = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+                    }, 1000);
+                }
+            }))
+        })
+    </script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        const map = L.map('map-id').setView([35.674269, 51.394756], 13);
+
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        const marker = L.marker([35.674269, 51.394756]).addTo(map);
+
+        const circle = L.circle([35.674, 51.395], {
+            color: 'red',
+            fillColor: '#f03',
+            fillOpacity: 0.5,
+            radius: 500
+        }).addTo(map);
+
+        const polygon = L.polygon([
+            [35.675, 51.396],
+            [35.673, 51.393],
+            [35.672, 51.395]
+        ]).addTo(map);
+    </script>
+</body>
+
+</html>
